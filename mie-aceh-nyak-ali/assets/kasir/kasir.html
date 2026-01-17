@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kasir - Mie Aceh Nyak Ali</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="cekLogin('kasir'); tampilPesanan()">
+
+<h1>Kasir</h1>
+
+<div id="struk">
+    <h2>Mie Aceh Nyak Ali</h2>
+    <p>Struk Pembelian</p>
+    <hr>
+    <ul id="listPesanan"></ul>
+    <hr>
+    <p><strong>Total: Rp <span id="total"></span></strong></p>
+</div>
+
+<button onclick="cetakStruk()">Cetak Struk</button>
+<button onclick="logout()">Logout</button>
+
+<script src="/assets/js/login.js"></script>
+<script>
+function tampilPesanan() {
+    const data = JSON.parse(localStorage.getItem("pesanan")) || [];
+    const list = document.getElementById("listPesanan");
+    let total = 0;
+
+    list.innerHTML = "";
+
+    data.forEach(item => {
+        list.innerHTML += `<li>${item.nama} - Rp ${item.harga}</li>`;
+        total += item.harga;
+    });
+
+    document.getElementById("total").innerText = total;
+}
+</script>
+
+<script>
+function tampilPesanan() {
+    const data = JSON.parse(localStorage.getItem("pesanan")) || [];
+    const list = document.getElementById("listPesanan");
+    let total = 0;
+
+    list.innerHTML = "";
+
+    if (data.length === 0) {
+        list.innerHTML = "<li>Tidak ada pesanan</li>";
+        document.getElementById("total").innerText = 0;
+        return;
+    }
+
+    data.forEach(item => {
+        list.innerHTML += `<li>${item.nama} - Rp ${item.harga}</li>`;
+        total += item.harga;
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function cetakStruk() {
+    window.print();
+
+    // RESET PESANAN SETELAH CETAK
+    localStorage.removeItem("pesanan");
+    setTimeout(() => {
+        tampilPesanan();
+    }, 500);
+}
+</script>
+
+</body>
+</html>

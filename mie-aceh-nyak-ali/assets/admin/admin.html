@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Admin | Mie Aceh Nyak Ali</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <body onload="cekLogin('admin')">
+  <h1>Dashboard Admin</h1>
+  <p>Selamat datang, Admin. Kelola menu dan data sistem di sini.</p>
+  <ul>
+    <li><a href="#tambah-menu">Tambah Menu</a></li>
+    <li><a href="#update-menu">Update Menu</a></li>
+    <li><a href="#hapus-menu">Hapus Menu</a></li>
+    <li><a href="#lihat-pesanan">Lihat Pesanan</a></li>
+  </ul>
+
+<button onclick="logout()">Logout</button>
+
+<script src="/assets/js/login.js"></script>
+</body>
+
+<script>
+function logout() {
+  sessionStorage.clear();
+  window.location.href = "../login.html";
+}
+</script>
+
+<script>
+    if (sessionStorage.getItem("role") !== "admin") {
+      alert("Akses ditolak. Silakan login sebagai admin.");
+      window.location.href = "../login.html";
+    }
+</script>
+
+</html>

@@ -1,0 +1,153 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: linear-gradient(120deg, #f12711, #f5af19);
+  min-height: 100vh;
+  padding: 30px;
+  color: #fff;
+}
+
+@media print {
+  button {
+    display: none;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  #struk {
+    width: 300px;
+    font-size: 12px;
+  }
+  
+}
+button {
+    padding: 10px 18px;
+    border: none;
+    background: #b71c1c;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #8e0000;
+}
+
+/* JUDUL */
+h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 36px;
+}
+
+h2 {
+  margin-top: 40px;
+  margin-bottom: 10px;
+}
+
+h3 {
+  margin-top: 10px;
+}
+
+/* MENU */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+/* CARD MENU */
+.card {
+  background: #ffffff;
+  color: #333;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin: 10px 0 5px;
+}
+
+.card p {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* BUTTON */
+button {
+  background: #e63946;
+  border: none;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #b5171d;
+  transform: scale(1.05);
+}
+
+/* KERANJANG */
+.keranjang {
+  list-style: none;
+  background: orange;
+  margin-top: 10px;
+  padding: 20px;
+}
+
+.item-keranjang {
+  background: rgba(255,255,255,0.2);
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-hapus {
+  background: #ff4444;
+  border: none;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-hapus:hover {
+  background: darkred;
+}
+
+.keranjang li button {
+  background: #000;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.keranjang li button:hover {
+  background: #333;
+}
